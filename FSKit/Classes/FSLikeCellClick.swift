@@ -37,13 +37,13 @@ public struct FSLikeCellClick<Content: View>: View {
     private let autoDismiss: Bool
     private let autoDismissDelay: Double
     private let cardStyle: Bool
-    private let cornerRadius: CGFloat
+    private let cornerRadius: Double
     private let padding: EdgeInsets
     /// 落指后延迟多久才点亮（秒），复刻 UITableView 的 delaysContentTouches（原生约 0.15s）。
     /// 这段窗口内一旦手指移动超过 movementLimit（滑动 / 左滑 pop）就作废，绝不闪灰。
     private let pressHighlightDelay: Double
     /// 手指位移超过该值（pt）即判为滚动：撤销待点亮、熄灭已点亮、抬手不再算轻点。
-    private let movementLimit: CGFloat
+    private let movementLimit: Double
 
     @State private var animatedGray = false
     /// 淡出标志：区分「瞬时变灰/熄灭」与「返回时 spring 淡出」
@@ -56,10 +56,10 @@ public struct FSLikeCellClick<Content: View>: View {
                 autoDismiss: Bool = false,
                 autoDismissDelay: Double = 0.1,
                 cardStyle: Bool = false,
-                cornerRadius: CGFloat = 0,
+                cornerRadius: Double = 0,
                 padding: EdgeInsets = EdgeInsets(),
                 pressHighlightDelay: Double = 0.15,
-                movementLimit: CGFloat = 10,
+                movementLimit: Double = 10,
                 onTap: @escaping () -> Void,
                 @ViewBuilder content: () -> Content) {
         self.id = id
@@ -177,7 +177,7 @@ public struct FSLikeCellClick<Content: View>: View {
 /// - touchesCancelled：被滚动 / contextMenu / 系统打断 → 瞬时熄灭、作废轻点。
 private final class FSCellTouchRecognizer: UIGestureRecognizer {
     var highlightDelay: Double = 0.15
-    var movementLimit: CGFloat = 10
+    var movementLimit: Double = 10
     /// 高亮开关（true=点亮，false=熄灭），由 SwiftUI 侧做瞬时变灰/熄灭
     var onHighlightChange: ((Bool) -> Void)?
     /// 轻点回调（抬手判定）
@@ -280,7 +280,7 @@ private final class FSCellTouchRecognizer: UIGestureRecognizer {
 
 private struct FSCellTouchRepresentable: UIGestureRecognizerRepresentable {
     var highlightDelay: Double
-    var movementLimit: CGFloat
+    var movementLimit: Double
     var onHighlightChange: (Bool) -> Void
     var onTap: () -> Void
 

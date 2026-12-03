@@ -101,7 +101,7 @@ private final class FSTapAnchorRecognizer: UIGestureRecognizer {
     private var moved = false
     private var tracking = false
 
-    private let movementLimit: CGFloat = 10
+    private let movementLimit: Double = 10
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
         super.touchesBegan(touches, with: event)

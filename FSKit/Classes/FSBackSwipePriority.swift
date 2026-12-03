@@ -68,8 +68,8 @@ public extension View {
     ///     轻扫判定同样要求最小位移（见 `FSBackSwipeConfig.flickMinDistance`），防止快速点按误触。
     ///   - onTrigger: 满足条件时执行（通常是 `router.pop()`）。
     func fsPagingBackSwipe(isAtFirstPage: @escaping () -> Bool,
-                           threshold: CGFloat = 60,
-                           flickVelocity: CGFloat = 800,
+                           threshold: Double = 60,
+                           flickVelocity: Double = 800,
                            onTrigger: @escaping () -> Void) -> some View {
         background(FSBackSwipeProbe(config: FSBackSwipeConfig(isAtFirstPage: isAtFirstPage,
                                                               threshold: threshold,
@@ -104,22 +104,22 @@ public extension View {
 struct FSBackSwipeConfig {
 
     /// 轻扫判定所需的最小位移：只到"动了一下"就松手，不该算返回意图
-    static let flickMinDistance: CGFloat = 20
+    static let flickMinDistance: Double = 20
 
     /// 方向容差：水平位移 ≥ 竖向位移 × 该系数 即算「向右拖」。
     /// 0.5 ⇒ 竖向分量最多到水平的 2 倍（约 63° 斜角）。真人边返回边往下带很常见，
     /// 旧值等效是 1.0（只有 45° 以内），实测斜一点就失效。
-    static let horizontalDominance: CGFloat = 0.5
+    static let horizontalDominance: Double = 0.5
 
     /// `.changed` 阶段的提前触发倍率：拖过 `threshold × 1.5` 就返回，不等松手。
     /// 必要性：竖向 List 抢走手势时，分页 pan 会 `.failed`，`.ended` 永远不来。
-    static let earlyTriggerRatio: CGFloat = 1.5
+    static let earlyTriggerRatio: Double = 1.5
 
     let isAtFirstPage: () -> Bool
     /// 「拖到位」：手指水平位移阈值（pt）
-    let threshold: CGFloat
+    let threshold: Double
     /// 「轻扫」：松手瞬间水平速度阈值（pt/s）
-    let flickVelocity: CGFloat
+    let flickVelocity: Double
     let onTrigger: () -> Void
 }
 

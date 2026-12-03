@@ -9,95 +9,95 @@ import UIKit
 import SwiftUI
 
 // MARK: - Convenience Accessors
-public var UIScreenLong: CGFloat { FSUIAdapter.shared.screenBiggerValue }
-public var UIScreenShort: CGFloat { FSUIAdapter.shared.screenSmallerValue }
-public var UIScreenHeight: CGFloat {
+public var UIScreenLong: Double { FSUIAdapter.shared.screenBiggerValue }
+public var UIScreenShort: Double { FSUIAdapter.shared.screenSmallerValue }
+public var UIScreenHeight: Double {
     return HEIGHTFC
 }
-public var UIScreenWidth: CGFloat {
+public var UIScreenWidth: Double {
     return WIDTHFC
 }
 
 // MARK: - FSUIAdapterModel
 public final class FSUIAdapterModel {
 
-    public let value0p5: CGFloat
-    public let value1: CGFloat
-    public let value2: CGFloat
-    public let value3: CGFloat
-    public let value4: CGFloat
-    public let value5: CGFloat
-    public let value6: CGFloat
-    public let value7: CGFloat
-    public let value7p5: CGFloat
-    public let value8: CGFloat
-    public let value9: CGFloat
-    public let value10: CGFloat
-    public let value11: CGFloat
-    public let value12: CGFloat
-    public let value13: CGFloat
-    public let value14: CGFloat
-    public let value15: CGFloat
-    public let value16: CGFloat
-    public let value17: CGFloat
-    public let value18: CGFloat
-    public let value19: CGFloat
-    public let value20: CGFloat
-    public let value22: CGFloat
-    public let value25: CGFloat
-    public let value26: CGFloat
-    public let value30: CGFloat
-    public let value36: CGFloat
-    public let value38: CGFloat
-    public let value40: CGFloat
-    public let value45: CGFloat
-    public let value46: CGFloat
-    public let value47: CGFloat
-    public let value50: CGFloat
-    public let value55: CGFloat
-    public let value60: CGFloat
-    public let value65: CGFloat
-    public let value70: CGFloat
-    public let value75: CGFloat
-    public let value80: CGFloat
-    public let value85: CGFloat
-    public let value90: CGFloat
-    public let value95: CGFloat
-    public let value100: CGFloat
-    public let value105: CGFloat
-    public let value110: CGFloat
-    public let value120: CGFloat
-    public let value125: CGFloat
-    public let value130: CGFloat
-    public let value135: CGFloat
-    public let value140: CGFloat
-    public let value145: CGFloat
-    public let value150: CGFloat
-    public let value160: CGFloat
-    public let value165: CGFloat
-    public let value170: CGFloat
-    public let value180: CGFloat
-    public let value190: CGFloat
-    public let value200: CGFloat
-    public let value210: CGFloat
-    public let value230: CGFloat
-    public let value250: CGFloat
-    public let value260: CGFloat
-    public let value270: CGFloat
-    public let value280: CGFloat
-    public let value290: CGFloat
-    public let value300: CGFloat
-    public let value310: CGFloat
-    public let value320: CGFloat
-    public let value330: CGFloat
-    public let value340: CGFloat
-    public let value350: CGFloat
-    public let value375: CGFloat
-    public let value400: CGFloat
-    public let value500: CGFloat
-    public let value650: CGFloat
+    public let value0p5: Double
+    public let value1: Double
+    public let value2: Double
+    public let value3: Double
+    public let value4: Double
+    public let value5: Double
+    public let value6: Double
+    public let value7: Double
+    public let value7p5: Double
+    public let value8: Double
+    public let value9: Double
+    public let value10: Double
+    public let value11: Double
+    public let value12: Double
+    public let value13: Double
+    public let value14: Double
+    public let value15: Double
+    public let value16: Double
+    public let value17: Double
+    public let value18: Double
+    public let value19: Double
+    public let value20: Double
+    public let value22: Double
+    public let value25: Double
+    public let value26: Double
+    public let value30: Double
+    public let value36: Double
+    public let value38: Double
+    public let value40: Double
+    public let value45: Double
+    public let value46: Double
+    public let value47: Double
+    public let value50: Double
+    public let value55: Double
+    public let value60: Double
+    public let value65: Double
+    public let value70: Double
+    public let value75: Double
+    public let value80: Double
+    public let value85: Double
+    public let value90: Double
+    public let value95: Double
+    public let value100: Double
+    public let value105: Double
+    public let value110: Double
+    public let value120: Double
+    public let value125: Double
+    public let value130: Double
+    public let value135: Double
+    public let value140: Double
+    public let value145: Double
+    public let value150: Double
+    public let value160: Double
+    public let value165: Double
+    public let value170: Double
+    public let value180: Double
+    public let value190: Double
+    public let value200: Double
+    public let value210: Double
+    public let value230: Double
+    public let value250: Double
+    public let value260: Double
+    public let value270: Double
+    public let value280: Double
+    public let value290: Double
+    public let value300: Double
+    public let value310: Double
+    public let value320: Double
+    public let value330: Double
+    public let value340: Double
+    public let value350: Double
+    public let value375: Double
+    public let value400: Double
+    public let value500: Double
+    public let value650: Double
 
-    public init(ratio: CGFloat) {
+    public init(ratio: Double) {
         value0p5 = 0.5 * ratio
         value1 = 1 * ratio
         value2 = 2 * ratio
@@ -185,11 +185,11 @@ public final class FSUIAdapter {
 
     public let isIPad: Bool
     public let isIPhone: Bool
-    public let screenSmallerValue: CGFloat
-    public let screenBiggerValue: CGFloat
+    public let screenSmallerValue: Double
+    public let screenBiggerValue: Double
 
-    private let originRatioForIPhone: CGFloat
-    private let originRatioForIPad: CGFloat
+    private let originRatioForIPhone: Double
+    private let originRatioForIPad: Double
 
     public private(set) lazy var model: FSUIAdapterModel = modelForRatio(2.16)
     public private(set) lazy var model1p88: FSUIAdapterModel = modelForRatio(1.88)
@@ -203,46 +203,46 @@ public final class FSUIAdapter {
     }
 
     // Screen Height Ratios
-    public private(set) var height05: CGFloat = 0
-    public private(set) var height10: CGFloat = 0
-    public private(set) var height15: CGFloat = 0
-    public private(set) var height20: CGFloat = 0
-    public private(set) var height25: CGFloat = 0
-    public private(set) var height30: CGFloat = 0
-    public private(set) var height35: CGFloat = 0
-    public private(set) var height40: CGFloat = 0
-    public private(set) var height45: CGFloat = 0
-    public private(set) var height50: CGFloat = 0
-    public private(set) var height55: CGFloat = 0
-    public private(set) var height60: CGFloat = 0
-    public private(set) var height65: CGFloat = 0
-    public private(set) var height70: CGFloat = 0
-    public private(set) var height75: CGFloat = 0
-    public private(set) var height80: CGFloat = 0
-    public private(set) var height85: CGFloat = 0
-    public private(set) var height90: CGFloat = 0
-    public private(set) var height95: CGFloat = 0
+    public private(set) var height05: Double = 0
+    public private(set) var height10: Double = 0
+    public private(set) var height15: Double = 0
+    public private(set) var height20: Double = 0
+    public private(set) var height25: Double = 0
+    public private(set) var height30: Double = 0
+    public private(set) var height35: Double = 0
+    public private(set) var height40: Double = 0
+    public private(set) var height45: Double = 0
+    public private(set) var height50: Double = 0
+    public private(set) var height55: Double = 0
+    public private(set) var height60: Double = 0
+    public private(set) var height65: Double = 0
+    public private(set) var height70: Double = 0
+    public private(set) var height75: Double = 0
+    public private(set) var height80: Double = 0
+    public private(set) var height85: Double = 0
+    public private(set) var height90: Double = 0
+    public private(set) var height95: Double = 0
 
     // Screen Width Ratios
-    public private(set) var width05: CGFloat = 0
-    public private(set) var width10: CGFloat = 0
-    public private(set) var width15: CGFloat = 0
-    public private(set) var width20: CGFloat = 0
-    public private(set) var width25: CGFloat = 0
-    public private(set) var width30: CGFloat = 0
-    public private(set) var width35: CGFloat = 0
-    public private(set) var width40: CGFloat = 0
-    public private(set) var width45: CGFloat = 0
-    public private(set) var width50: CGFloat = 0
-    public private(set) var width55: CGFloat = 0
-    public private(set) var width60: CGFloat = 0
-    public private(set) var width65: CGFloat = 0
-    public private(set) var width70: CGFloat = 0
-    public private(set) var width75: CGFloat = 0
-    public private(set) var width80: CGFloat = 0
-    public private(set) var width85: CGFloat = 0
-    public private(set) var width90: CGFloat = 0
-    public private(set) var width95: CGFloat = 0
+    public private(set) var width05: Double = 0
+    public private(set) var width10: Double = 0
+    public private(set) var width15: Double = 0
+    public private(set) var width20: Double = 0
+    public private(set) var width25: Double = 0
+    public private(set) var width30: Double = 0
+    public private(set) var width35: Double = 0
+    public private(set) var width40: Double = 0
+    public private(set) var width45: Double = 0
+    public private(set) var width50: Double = 0
+    public private(set) var width55: Double = 0
+    public private(set) var width60: Double = 0
+    public private(set) var width65: Double = 0
+    public private(set) var width70: Double = 0
+    public private(set) var width75: Double = 0
+    public private(set) var width80: Double = 0
+    public private(set) var width85: Double = 0
+    public private(set) var width90: Double = 0
+    public private(set) var width95: Double = 0
 
     // Safe Area
     public var safeInsets: UIEdgeInsets = .zero {
@@ -251,8 +251,8 @@ public final class FSUIAdapter {
             safeHeight = UIScreenHeight - safeInsets.top - safeInsets.bottom
         }
     }
-    public private(set) var safeWidth: CGFloat = 0
-    public private(set) var safeHeight: CGFloat = 0
+    public private(set) var safeWidth: Double = 0
+    public private(set) var safeHeight: Double = 0
 
     private init() {
         isIPad = UIDevice.current.userInterfaceIdiom == .pad
@@ -272,7 +272,7 @@ public final class FSUIAdapter {
         calculateScreenHeightRatios()
     }
 
-    private func modelForRatio(_ iPadToIPhone: CGFloat) -> FSUIAdapterModel {
+    private func modelForRatio(_ iPadToIPhone: Double) -> FSUIAdapterModel {
         var ratio = originRatioForIPhone
         if isIPad {
             ratio = originRatioForIPad * iPadToIPhone
@@ -324,14 +324,14 @@ public final class FSUIAdapter {
 }
 
 // MARK: - Helper Function
-public func differentValueForIPad(_ iPad: CGFloat, _ iPhone: CGFloat) -> CGFloat {
+public func differentValueForIPad(_ iPad: Double, _ iPhone: Double) -> Double {
     return FSUIAdapter.shared.isIPad ? iPad : iPhone
 }
 
 // MARK: - UIView Extension
 public extension UIView {
 
-    var fs_height: CGFloat {
+    var fs_height: Double {
         get { frame.size.height }
         set {
             var newFrame = frame
@@ -340,7 +340,7 @@ public extension UIView {
         }
     }
 
-    var fs_width: CGFloat {
+    var fs_width: Double {
         get { frame.size.width }
         set {
             var newFrame = frame
@@ -349,7 +349,7 @@ public extension UIView {
         }
     }
 
-    var fs_top: CGFloat {
+    var fs_top: Double {
         get { frame.origin.y }
         set {
             var newFrame = frame
@@ -358,7 +358,7 @@ public extension UIView {
         }
     }
 
-    var fs_left: CGFloat {
+    var fs_left: Double {
         get { frame.origin.x }
         set {
             var newFrame = frame
@@ -367,7 +367,7 @@ public extension UIView {
         }
     }
 
-    var fs_bottom: CGFloat {
+    var fs_bottom: Double {
         get { frame.origin.y + frame.size.height }
         set {
             var newFrame = frame
@@ -376,7 +376,7 @@ public extension UIView {
         }
     }
 
-    var fs_right: CGFloat {
+    var fs_right: Double {
         get { frame.origin.x + frame.size.width }
         set {
             let delta = newValue - (frame.origin.x + frame.size.width)
@@ -386,7 +386,7 @@ public extension UIView {
         }
     }
 
-    func fs_radius(radius: CGFloat, corner: UIRectCorner) {
+    func fs_radius(radius: Double, corner: UIRectCorner) {
         if #available(iOS 11.0, *) {
             layer.cornerRadius = radius
             layer.maskedCorners = CACornerMask(rawValue: corner.rawValue)
@@ -400,7 +400,7 @@ public extension UIView {
     }
 
 
-    func fs_corner(leftTop: CGFloat, rightTop: CGFloat, bottomLeft: CGFloat, bottomRight: CGFloat, frame: CGRect) {
+    func fs_corner(leftTop: Double, rightTop: Double, bottomLeft: Double, bottomRight: Double, frame: CGRect) {
         let width = frame.size.width
         let height = frame.size.height
 

@@ -683,22 +683,22 @@ private struct FSAlertDialog: View {
     @FocusState private var focusedIndex: Int?
 
     /// 键盘弹出后的一次性上移量（负数 = 往上）。**算出一次就锁死**，之后键盘再怎么变都不动。
-    @State private var keyboardLift: CGFloat = 0
+    @State private var keyboardLift: Double = 0
     /// 是否已经算过位置
     @State private var liftDone = false
     /// 覆盖层高度：只用来算「内容滚动上限」，**不参与布局**
-    @State private var hostHeight: CGFloat = 800
+    @State private var hostHeight: Double = 800
     /// 入场进度 0 → 1，只驱动面板的缩放（0.92 → 1.0）。
     /// 不放在 `transition` 上：那会把全屏遮罩一起缩放，边缘会露出底下一层。
-    @State private var entrance: CGFloat = 0
+    @State private var entrance: Double = 0
 
     /// 遮罩压暗进度 0 → 1。
     /// 面板本身已经不渐显了，但**整屏遮罩必须留一点过渡**：0.2 的黑如果一帧砸下来，
     /// 整块屏幕会"闪"一下，比淡入更难看。
-    @State private var scrimAlpha: CGFloat = 0
+    @State private var scrimAlpha: Double = 0
 
     /// 实测值：系统 iPhone 竖屏 alert 面板 320 宽、圆角 34
-    private let panelWidth: CGFloat = 320
+    private let panelWidth: Double = 320
     private let panelShape = RoundedRectangle(cornerRadius: 34, style: .continuous)
 
     /// 入场缩放的**起点**（`entrance` 走到 1 时收口到 1.0）。
@@ -706,7 +706,7 @@ private struct FSAlertDialog: View {
     ///   配合快曲线才有"弹上来一把按住"的劲。
     /// - 纯文字：1.05 → 1.0，**从稍大缩回正常**。没有键盘位移兜底，纯文字弹窗要的就是这个过程本身
     ///   （用户 2026-10-18：「系统效果好像是从一个稍大的变到正常大小」）。
-    private var entranceStart: CGFloat {
+    private var entranceStart: Double {
         spec.inputs.isEmpty ? 1.05 : 0.96
     }
 
@@ -716,7 +716,7 @@ private struct FSAlertDialog: View {
     ///
     /// ⚠️ 只抬**起点**，**终点不动**：键盘弹出后落点仍等于系统的避让位置（居中再 -(键盘高-安全区)/2）。
     /// 所以 `keyboardLift` 里要把这 50 减掉（见 `onReceive` 那段），否则终点会跟着一起上移 50。
-    private var baseOffset: CGFloat {
+    private var baseOffset: Double {
         spec.inputs.isEmpty ? 0 : -50
     }
 
@@ -752,7 +752,7 @@ private struct FSAlertDialog: View {
         // （实测系统避让量正是这个值：308 / 34 → 137），之后**再也不动**。
         .ignoresSafeArea(.keyboard)
         // 只测量、不改布局（等价于背景里塞一个 GeometryReader，但不影响尺寸提议）
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { hostHeight = $0 }
+        .onGeometryChange(for: Double.self) { $0.size.height } action: { hostHeight = $0 }
         // 入场动画由外层 transition + presentAnimation 统一驱动，
         // 这里补一下面板自身的缩放：没有它，弹窗只是"淡出来"，一点劲都没有。
         .onAppear {
@@ -796,7 +796,7 @@ private struct FSAlertDialog: View {
 
     // MARK: 面板
 
-    private func panel(maxTextHeight: CGFloat) -> some View {
+    private func panel(maxTextHeight: Double) -> some View {
         VStack(spacing: 0) {
             // 标题 / 说明：iOS 26 弹窗是左对齐；标题 17 半粗，说明降一档（15）+ 次要灰
             VStack(alignment: .leading, spacing: 6) {

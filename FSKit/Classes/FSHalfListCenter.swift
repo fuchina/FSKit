@@ -33,11 +33,11 @@ import UIKit
 nonisolated public struct FSHalfListInsets: Sendable {
 
     /// 面板上沿到屏幕顶端的距离（= 状态栏 + 导航栏）
-    public var top: CGFloat
+    public var top: Double
     /// 底部安全区（home indicator）
-    public var bottom: CGFloat
+    public var bottom: Double
 
-    public init(top: CGFloat, bottom: CGFloat) {
+    public init(top: Double, bottom: Double) {
         self.top = top
         self.bottom = bottom
     }
@@ -76,10 +76,10 @@ private enum FSHalfListMetrics {
     /// 所以这里只做「有就用、没有就估」，任何异常形态都退回调用方的兜底值，绝不抛错。
     /// 多个导航栏并存（多 tab 各自一个栈）时取**最下面**那个：屏幕上方能同时命中的
     /// 只有当前页这一条，其余栈的栏要么不在树上、要么已被隐藏。
-    private static func navBarBottom(in window: UIWindow) -> CGFloat? {
+    private static func navBarBottom(in window: UIWindow) -> Double? {
         guard let root = window.rootViewController?.view else { return nil }
 
-        var bottom: CGFloat?
+        var bottom: Double?
         var stack: [UIView] = [root]
         var visited = 0
 
@@ -104,18 +104,18 @@ private enum FSHalfListMetrics {
 private enum FSHalfListLayout {
 
     /// 标准导航栏高度：让系统自己报（不写死 44，系统调整高度时能跟上），最低 44 兜底
-    static let navBarHeight: CGFloat = {
+    static let navBarHeight: Double = {
         let bar = UINavigationBar()
-        // 必须写全 `CGFloat.greatestFiniteMagnitude`：CGSize 里 CGFloat / Double 两个候选会二义
-        let size = bar.sizeThatFits(CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude))
+        // 必须写全 `Double.greatestFiniteMagnitude`：CGSize 里 Double / Double 两个候选会二义
+        let size = bar.sizeThatFits(CGSize(width: 390, height: Double.greatestFiniteMagnitude))
         return max(size.height, 44)
     }()
 
     /// 连状态栏高度都拿不到时的兜底上沿（老机型 20 + 44，新机型会多留一点空隙，属可接受误差）
-    static let statusBarFallback: CGFloat = 64
+    static let statusBarFallback: Double = 64
 
     /// 认「顶部导航栏」的纵向范围：状态栏之下再放宽 120（足够覆盖大标题）
-    static let navBarSearchDepth: CGFloat = 120
+    static let navBarSearchDepth: Double = 120
 }
 
 /// 半屏列表的一行
@@ -139,7 +139,7 @@ public struct FSHalfListRow: Identifiable {
 public struct FSHalfListSpec: Identifiable, @unchecked Sendable {
 
     public let id = UUID()
-    public var leftWidth: CGFloat
+    public var leftWidth: Double
     public var rows: [FSHalfListRow]
     /// 面板生效区（见 `FSHalfListInsets`）。由 `show` 在弹出瞬间取一次。
     ///
@@ -148,7 +148,7 @@ public struct FSHalfListSpec: Identifiable, @unchecked Sendable {
     public var insets: FSHalfListInsets = .zero
     public var onSelect: (Int) -> Void
 
-    public init(leftWidth: CGFloat, rows: [FSHalfListRow], onSelect: @escaping (Int) -> Void) {
+    public init(leftWidth: Double, rows: [FSHalfListRow], onSelect: @escaping (Int) -> Void) {
         self.leftWidth = leftWidth
         self.rows = rows
         self.onSelect = onSelect
@@ -180,7 +180,7 @@ public final class FSHalfListCenter: @unchecked Sendable {
 
     private init() {}
 
-    public func show(leftWidth: CGFloat, rows: [FSHalfListRow], onSelect: @escaping (Int) -> Void) {
+    public func show(leftWidth: Double, rows: [FSHalfListRow], onSelect: @escaping (Int) -> Void) {
         let spec = FSHalfListSpec(leftWidth: leftWidth, rows: rows, onSelect: onSelect)
         let apply: @MainActor () -> Void = { [weak self] in
             // 窗口几何只能在主线程读。放进主隔离闭包里取，正好满足「弹出这一刻、

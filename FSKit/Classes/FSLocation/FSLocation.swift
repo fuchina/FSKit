@@ -61,19 +61,19 @@ public final class FSLocation {
     }
 
     /// 两个CLLocation之间的距离
-    public static func distance(from location: CLLocation, to another: CLLocation) -> CGFloat {
-        return CGFloat(location.distance(from: another))
+    public static func distance(from location: CLLocation, to another: CLLocation) -> Double {
+        return Double(location.distance(from: another))
     }
 
     /// 两个GPS坐标点间的距离（米）
-    public static func distance(between coordinateA: CLLocationCoordinate2D, and coordinateB: CLLocationCoordinate2D) -> CGFloat {
+    public static func distance(between coordinateA: CLLocationCoordinate2D, and coordinateB: CLLocationCoordinate2D) -> Double {
         guard CLLocationCoordinate2DIsValid(coordinateA),
               CLLocationCoordinate2DIsValid(coordinateB) else {
             return 0
         }
         let pa = MKMapPoint(coordinateA)
         let pb = MKMapPoint(coordinateB)
-        return CGFloat(pa.distance(to: pb))
+        return Double(pa.distance(to: pb))
     }
 }
 

@@ -45,16 +45,16 @@ struct FSToastFly: Identifiable {
     let anchor: CGPoint
 
     /// 横向总位移，带符号 —— 决定这颗往哪边歪
-    let lateral: CGFloat
+    let lateral: Double
 
     /// 纵向总位移
-    let rise: CGFloat
+    let rise: Double
 
     /// 存活时长（已乘 `FSToastMotion.speed`）
     let life: Double
 
     /// 终点倾斜角（弧度）。在场恒为 0，靠 eased 从 0 渐变过去
-    let tilt: CGFloat
+    let tilt: Double
 
     let birth: Date
 }
@@ -75,24 +75,24 @@ enum FSToastMotion {
 
     /// 上浮距离范围（pt）。原 200~235 被反馈「距离有点大」，同比缩 30% 到 140~165。
     /// 缩距离必须同步缩时长（见 `speed`），否则速度变快、观感是「嗖」一下冲走。
-    static let riseRange: ClosedRange<CGFloat> = 140...165
+    static let riseRange: ClosedRange<Double> = 140...165
 
     /// 横向偏移的理论上限（pt）。约等于 165 × tan(14°)。
     /// 跟着 `riseRange` 同比缩，保持斜线角度不变；不缩的话角度会张到 20°，飘得更歪。
-    static let maxLateral: CGFloat = 41
+    static let maxLateral: Double = 41
 
     /// 横向偏移取可用空间的比例范围。不取到 1.0，是给中途侧向鼓出留余量
-    static let lateralRatio: ClosedRange<CGFloat> = 0.55...1.0
+    static let lateralRatio: ClosedRange<Double> = 0.55...1.0
 
     /// 中途侧向鼓出的幅度（pt）。叠在斜线上，让路线不是一根死直线
-    static let wobble: CGFloat = 4
+    static let wobble: Double = 4
 
     /// 终点倾斜角度范围（度，正负随机）。
     /// 停留期必须恒为 0°（文字要正着给人读），只在飘走那一段从 0 渐变到终值
-    static let tiltRange: ClosedRange<CGFloat> = 1.5...4
+    static let tiltRange: ClosedRange<Double> = 1.5...4
 
     /// 飘到终点时的缩放
-    static let shrink: CGFloat = 0.92
+    static let shrink: Double = 0.92
 
     /// 起飞后保持完全不透明的行程占比。
     /// 2026-10-26 从 0.30 改成 0：用户反馈「消失刚开始那一截 alpha 太慢」，
@@ -269,13 +269,13 @@ public final class FSToastCenter: @unchecked Sendable {
         }
 
         // 再交给飘飞层接着飘。视图层的 removal transition 是 `.identity`，两者同帧交接
-        let sign: CGFloat = Bool.random() ? 1 : -1
+        let sign: Double = Bool.random() ? 1 : -1
         let lateral = lateralOffset(for: rect, sign: sign)
-        let rise = CGFloat.random(in: FSToastMotion.riseRange)
+        let rise = Double.random(in: FSToastMotion.riseRange)
         // 倍率在起飞那一刻定死：已经飞着的不能被中途变速，否则会跳帧
         let life = Double.random(in: FSToastMotion.lifeRange) * FSToastMotion.speed
         // 倾斜方向跟横向漂移同号：往右飘就往右歪，像被同一股气流带走
-        let tilt = CGFloat.random(in: FSToastMotion.tiltRange) * .pi / 180 * sign
+        let tilt = Double.random(in: FSToastMotion.tiltRange) * .pi / 180 * sign
 
         fly.append(
             FSToastFly(
@@ -318,14 +318,14 @@ public final class FSToastCenter: @unchecked Sendable {
     /// 硬歪 58pt 会有一大块文字被屏幕边缘切掉（是切边，不是淡出）。所以按「这颗实际
     /// 能往那边走多远」动态收敛 —— 短文本照满 58pt（约 16°），长文本自动压到几 pt。
     /// 观感上正好是长句飘得稳，符合直觉。
-    private func lateralOffset(for rect: CGRect, sign: CGFloat) -> CGFloat {
+    private func lateralOffset(for rect: CGRect, sign: Double) -> Double {
         // 留 8pt 给中途的侧向鼓出，保证末端不正好顶到屏幕边
         let roomOnSide = sign > 0
             ? WIDTHFC - rect.maxX - 8
             : rect.minX - 8
 
         let budget = min(max(roomOnSide, 0), FSToastMotion.maxLateral)
-        return budget * CGFloat.random(in: FSToastMotion.lateralRatio) * sign
+        return budget * Double.random(in: FSToastMotion.lateralRatio) * sign
     }
 }
 
@@ -337,7 +337,7 @@ public struct FSToastOverlay: View {
 
     private let center = FSToastCenter.shared
 
-    private var maxWidth: CGFloat { WIDTHFC - 50 }
+    private var maxWidth: Double { WIDTHFC - 50 }
 
     public init() {}
 
@@ -401,8 +401,8 @@ public struct FSToastOverlay: View {
                             let phase = progressFraction(item, at: timeline.date)
                             let eased = easeFraction(phase)
                             // 侧向鼓出始终朝这颗歪的方向，中途最鼓、两端归零
-                            let away: CGFloat = item.lateral >= 0 ? 1 : -1
-                            let bulge = sin(CGFloat(phase) * .pi) * FSToastMotion.wobble * away
+                            let away: Double = item.lateral >= 0 ? 1 : -1
+                            let bulge = sin(Double(phase) * .pi) * FSToastMotion.wobble * away
 
                             toastBody(item.text)
                                 // 从 0° 渐变到终值：起飞瞬间不跳，越飘越歪
@@ -431,8 +431,8 @@ public struct FSToastOverlay: View {
     }
 
     /// 上浮位移：先冲后缓
-    private func easeFraction(_ progress: Double) -> CGFloat {
-        CGFloat(1 - pow(1 - progress, 2.2))
+    private func easeFraction(_ progress: Double) -> Double {
+        Double(1 - pow(1 - progress, 2.2))
     }
 
     /// 透明度：从起飞第一帧就开始淡出（`holdOpacityRatio` 为 0，没有保持期）。

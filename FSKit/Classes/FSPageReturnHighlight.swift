@@ -457,8 +457,10 @@ public extension UIApplication {
     /// 键盘 `endFrame` 是屏幕坐标，算遮挡量只需要一个高度基准，
     /// 没必要为此去取 `fs_topVC.view.window` —— 那条路径会递归
     /// `presentedViewController`，SwiftUI 有弹层时拿到的可能不是本页窗口。
-    static var fs_screenHeight: CGFloat {
-        (shared.connectedScenes.first as? UIWindowScene)?.screen.bounds.height ?? 0
+    static var fs_screenHeight: Double {
+        // CGFloat? → Double 不做隐式转换（Optional 不参与隐式转换），故先解包再返回
+        guard let scene = shared.connectedScenes.first as? UIWindowScene else { return 0 }
+        return scene.screen.bounds.height
     }
 
     private static func fs_topMost(from vc: UIViewController) -> UIViewController {
@@ -466,7 +468,6 @@ public extension UIApplication {
         if let nav = vc as? UINavigationController, let top = nav.visibleViewController, top != vc {
             return fs_topMost(from: top)
         }
-        if let tab = vc as? UITabBarController, let sel = tab.selectedViewController { return fs_topMost(from: sel) }
         return vc
     }
 }

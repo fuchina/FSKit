@@ -23,7 +23,7 @@ public enum FSCalculator {
         let money: Double = 1.0
         let r = rate / 1200.0
 
-        var allInterest: CGFloat = 0
+        var allInterest: Double = 0
         let payMonth = money / Double(month)
 
         for x in 0..<month {
@@ -40,10 +40,10 @@ public enum FSCalculator {
     ///   - rate: 年利率，如4.9%，输入4.9
     ///   - month: 期数，也就是月数，如10年，输入120
     /// - Returns: 总还款除以贷款的倍数
-    public static func debx(withYearRate rate: CGFloat, monthes month: Int) -> CGFloat {
+    public static func debx(withYearRate rate: Double, monthes month: Int) -> Double {
         guard rate >= 0.01 else { return 1 }
 
-        let money: CGFloat = 1.0
+        let money: Double = 1.0
         let r = rate / 1200.0
 
         let monthPay = (money * r * pow(1 + r, Double(month))) / (pow(1 + r, Double(month)) - 1)
@@ -59,7 +59,7 @@ public enum FSCalculator {
     public static func priceRise(withDays days: Double, yearRate rate: Double) -> Double {
         let actualDays = max(days, 1)
         let actualRate = max(0, rate)
-        let year: CGFloat = 365.2422
+        let year: Double = 365.2422
         let everyEarn = actualRate / year
         let allEarn = actualDays * everyEarn
         return allEarn + 1
@@ -103,11 +103,11 @@ public enum FSCalculator {
 
     // MARK: - 文本尺寸计算
     /// 计算文本宽度
-    public static func textWidth(_ text: String?, font: UIFont?, labelHeight: CGFloat) -> CGFloat {
+    public static func textWidth(_ text: String?, font: UIFont?, labelHeight: Double) -> Double {
         guard let font = font, let text = text, !text.isEmpty else { return 0 }
 
         let size = text.boundingRect(
-            with: CGSize(width: CGFloat.greatestFiniteMagnitude, height: labelHeight),
+            with: CGSize(width: Double.greatestFiniteMagnitude, height: labelHeight),
             options: [.usesLineFragmentOrigin, .usesFontLeading],
             attributes: [.font: font],
             context: nil
@@ -117,7 +117,7 @@ public enum FSCalculator {
     }
 
     /// 计算字符串放在label上需要的高度，font数字要和label的一样
-    public nonisolated static func textHeight(_ text: String?, font: UIFont?, labelWidth: CGFloat) -> CGFloat {
+    public nonisolated static func textHeight(_ text: String?, font: UIFont?, labelWidth: Double) -> Double {
         guard let font = font, let text = text, !text.isEmpty else { return 0 }
 
         let attrStr = NSMutableAttributedString(string: text)
@@ -125,7 +125,7 @@ public enum FSCalculator {
         attrStr.addAttribute(.font, value: font, range: allRange)
 
         let rect = attrStr.boundingRect(
-            with: CGSize(width: labelWidth, height: CGFloat.greatestFiniteMagnitude),
+            with: CGSize(width: labelWidth, height: Double.greatestFiniteMagnitude),
             options: [.usesLineFragmentOrigin, .usesFontLeading],
             context: nil
         )
@@ -161,7 +161,7 @@ public enum FSCalculator {
 
     // MARK: - 个税计算
     /// 五险一金后工资应缴税额
-    public static func taxForSalaryAfterSocialSecurity(_ money: CGFloat) -> CGFloat {
+    public static func taxForSalaryAfterSocialSecurity(_ money: Double) -> Double {
         let deltaMoney = money - 3500
         guard deltaMoney > 0 else { return 0 }
 
@@ -173,8 +173,8 @@ public enum FSCalculator {
     }
 
     /// 根据税后推算税前
-    public static func taxRates(withMoneyAfterTax money: CGFloat) -> [[CGFloat]]? {
-        let rateArray: [[CGFloat]] = [
+    public static func taxRates(withMoneyAfterTax money: Double) -> [[Double]]? {
+        let rateArray: [[Double]] = [
             [0.03, 0, 0, 1500],
             [0.1, 105, 1500, 4500],
             [0.2, 555, 4500, 9000],
@@ -184,7 +184,7 @@ public enum FSCalculator {
             [0.45, 13505, 8000000]
         ]
 
-        var selectArrays: [[CGFloat]] = []
+        var selectArrays: [[Double]] = []
 
         for x in 0..<rateArray.count {
             let subRateArray = rateArray[x]
@@ -209,7 +209,7 @@ public enum FSCalculator {
     }
 
     /// 返回税率（index[0]）和速算扣除数(index[1])
-    public static func taxRate(forMoney money: CGFloat) -> [CGFloat] {
+    public static func taxRate(forMoney money: Double) -> [Double] {
         if money <= 1500 {
             return [0.03, 0]
         } else if money <= 4500 {

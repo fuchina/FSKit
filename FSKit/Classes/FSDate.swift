@@ -363,11 +363,11 @@ public nonisolated enum FSDate {
     }
 
     // MARK: - Days for Seconds
-    public static func daysForSeconds(_ seconds: CGFloat) -> CGFloat {
+    public static func daysForSeconds(_ seconds: Double) -> Double {
         return seconds / 86400.0
     }
 
-    public static func yearDaysForSeconds(_ seconds: CGFloat) -> String {
+    public static func yearDaysForSeconds(_ seconds: Double) -> String {
         let days = Int(ceil(daysForSeconds(seconds)))
         let years = days / 365
         let restDays = days % 365

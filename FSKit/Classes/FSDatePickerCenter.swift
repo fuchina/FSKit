@@ -103,7 +103,7 @@ public struct FSDatePickerOverlay: View {
     public init() {}
 
     /// 面板高：40(蓝条) + 200(滚轮) + 34(底部安全区补偿)
-    private static let panelHeight: CGFloat = 274
+    private static let panelHeight: Double = 274
 
     /// 收起时向下的偏移量。
     ///
@@ -111,7 +111,7 @@ public struct FSDatePickerOverlay: View {
     /// 偏移一个面板高之后，面板上边缘正好压在这条线上 —— 底部安全区那段
     /// （iPhone 约 34pt）会把面板顶部露出来，App 一启动就能看到（2026-10-19 踩坑）。
     /// 多给 60 覆盖所有机型的底部安全区（手机 34 / iPad 20 / 横屏 21），保证完全滑出屏幕。
-    private static let hiddenOffset: CGFloat = panelHeight + 60
+    private static let hiddenOffset: Double = panelHeight + 60
 
     private var isPresented: Bool { center.current != nil }
 
