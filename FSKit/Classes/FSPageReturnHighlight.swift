@@ -463,12 +463,15 @@ public extension UIApplication {
         return scene.screen.bounds.height
     }
 
+    /// 沿 `presentedViewController` 链取到最上层。
+    /// 2026-12-03：nav / tab 两条分支已删 —— 全库已无 `UINavigationController` / `UITabBarController`
+    /// 构造点（原 Tutu 的两个 nav 模态已改 SwiftUI sheet），条件永不成立。
     private static func fs_topMost(from vc: UIViewController) -> UIViewController {
-        if let presented = vc.presentedViewController { return fs_topMost(from: presented) }
-        if let nav = vc as? UINavigationController, let top = nav.visibleViewController, top != vc {
-            return fs_topMost(from: top)
+        var top = vc
+        while let presented = top.presentedViewController {
+            top = presented
         }
-        return vc
+        return top
     }
 }
 
