@@ -102,6 +102,11 @@ public nonisolated final class FSDBMaster {
 
         // 设置同步模式
         sqlite3_exec(sqlite3, "PRAGMA synchronous=FULL;", nil, nil, nil)
+
+        // ★ 2026-12-04：把库（含 -wal / -shm）从 iCloud / iTunes 备份里排除。
+        //   放在每次打开之后：`-wal` / `-shm` 是首次写入才出现的，只有在打开这一步
+        //   才能保证它们已经存在；重复设置是幂等的。
+        FSDBMaster.excludeFromBackup(at: path)
         return true
     }
 
@@ -177,6 +182,40 @@ public nonisolated final class FSDBMaster {
     /// 获取 SQLite 线程安全模式
     static func sqlite3Threadsafe() -> Int32 {
         return sqlite3_threadsafe()
+    }
+
+    // MARK: - 备份排除
+
+    /// 把库文件从 iCloud / iTunes 备份里排除掉。
+    ///
+    /// ## 为什么
+    /// 库本身是**明文 SQLite**（字段才加密），整份进备份等于把密文连同表结构、明文字段一起
+    /// 交出去。排除之后，设备备份包不再是攻击面的入口。
+    ///
+    /// ## 代价（已知并接受）
+    /// 换机走 iCloud 恢复时**不含**这份库；恢复只能靠 COS 整库下载或 iTunes 加密备份。
+    ///
+    /// ## 实现
+    /// - 扩展名属性挂在**文件本身**上，SQLite 的 `-wal` / `-shm` 不自动继承 ⇒ 三个都要设。
+    /// - `-wal` / `-shm` 在首次写入 / 首次并发访问后才出现，所以本方法**每次打开库都调**，
+    ///   已设过的重复设置是无害幂等操作。
+    /// - 只设 `isExcludedFromBackup`，**不动**其他资源属性；用 `try?` 吞错 ——
+    ///   备份属性失败不该让 App 打不开库。
+    /// - `path` 可能为空（`dbPath()` 在拿不到 Documents 时返回空串），直接返回。
+    static func excludeFromBackup(at path: String) {
+        guard path.isEmpty == false else { return }
+
+        let fm = FileManager.default
+        for suffix in ["", "-wal", "-shm"] {
+            let file = path + suffix
+            guard fm.fileExists(atPath: file) else { continue }
+
+            var url = URL(fileURLWithPath: file)
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            // `setResourceValues` 需要 `var`，不能用链式调用。
+            try? url.setResourceValues(values)
+        }
     }
 
     // MARK: - 执行 SQL
